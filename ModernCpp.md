@@ -25,15 +25,24 @@ Objects of atomic type is free from data races. If one thread writes to an atomi
 ## Prefer nullptr to 0 and NULL
 c++'s primary policy is that 0 is int, not a pointer.
 
-```c++14
+```c++
 void f(int);
 void f(bool);
 void f(void*);
 
 f(0); // calls f(int) overload, not f(void*)
 f(NULL); // typically calls f(int) overload. Never calls f(void*)
-f(nullptr); // calls f(void*) overload
+f(nullptr); // calls f(void*) overload. No ambiguity
 ```
+
+## lvalue vs. rvalue
+* lvalue
+단일 식을 넘어 지속되는 객체를 참조. 이름이 있는 객체.
+* rvalue
+사용하는 식 이외에는 유지되지 않는 임시 값.
+
+## functions' reference qualifiers
+
 
 
 
