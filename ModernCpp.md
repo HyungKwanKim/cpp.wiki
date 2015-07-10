@@ -7,7 +7,7 @@ auto x = 0; // fine
 ```
 The type "auto" must be initialized when it is declared.
 
-## {} and () 
+## { } and ( ) , bracelets and parentheses
 ```c++
 int x{0}; // fine
 int y = 0; // fine
@@ -22,7 +22,20 @@ std::atomic<int> ai3 = 0; // error, atomic object is uncopyable
 ```
 Objects of atomic type is free from data races. If one thread writes to an atomic object, while another thread reads from it, the behavior is well-defined. Also, accesses to atomic objects establish inter-thread synchronizations.
 
-## about emacs
+## Prefer nullptr to 0 and NULL
+c++'s primary policy is that 0 is int, not a pointer.
+
+```c++14
+void f(int);
+void f(bool);
+void f(void*);
+
+f(0); // calls f(int) overload, not f(void*)
+f(NULL); // typically calls f(int) overload. Never calls f(void*)
+f(nullptr); // calls f(void*) overload
+```
+
+
 
 ```c++
 #include <iostream>
