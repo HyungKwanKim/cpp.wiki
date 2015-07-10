@@ -1,20 +1,22 @@
-Welcome to the cpp wiki!
+## auto
 
-This is a simple test.
+```C++
+int x; // valid
+auto x; // error! initializer required
+auto x = 0; // fine
+```
+type "auto" must be initialized when it is declared.
+
+##
+
+
 
 ## about emacs
+
 ```c++
 #include <iostream>
-int main(void)
-{ 
-    int a, b;
-    return 0;
-}
 ```
 >block quotes
-
-1. list 1
-2. list 2
 
 * unordered 1
 * unorderd 2
