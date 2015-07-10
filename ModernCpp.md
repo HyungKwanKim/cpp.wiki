@@ -36,15 +36,36 @@ f(nullptr); // calls f(void*) overload. No ambiguity
 ```
 
 ## lvalue vs. rvalue
-* lvalue
-단일 식을 넘어 지속되는 객체를 참조. 이름이 있는 객체.
-* rvalue
-사용하는 식 이외에는 유지되지 않는 임시 값.
+* lvalue : 단일 식을 넘어 지속되는 객체를 참조. 이름이 있는 객체.
+* rvalue : 사용하는 식 이외에는 유지되지 않는 임시 값.
 
 ## functions' reference qualifiers
+```c++
+class Widget {
+public:
+    …
+    void doWork() &; // applies only when *this is an lvalue
+    void doWork() &&; // aplies only when *this is an rvalue
+};
 
+Widget makeWidget(); // factory function (returns rvalue)
+Widget w; // normal object (an lvalue)
+…
+w.doWork(); // calls Widget::doWork &
+makeWidget().doWork(); // calls Widget::doWork &&
+```
+Currently, usage is not clear for me.
+a link that might be helpful.
+http://stackoverflow.com/questions/28026352/is-there-any-real-use-case-for-functions-reference-qualifiers#_=_
 
+## std::mutex
+std::mutex is a synchronization primitive that can be used to protect shared data from being simultaneously accessed by multiple threads.
+* std::mutex::lock()
+* std::mutex::try_lock()
+* std::mutex::unlock()
 
+// Reference qualifiers -> what in Korean?
+// Primitive -> ?
 
 ```c++
 #include <iostream>
