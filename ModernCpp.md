@@ -165,8 +165,16 @@ int main( void )
 
 }
 ```
-## std::move and std::forward
 
+## std::move
+The std::move is the c++11 way to use move semantics.
+It converts its argument to a type of rvalue.
+
+It's a new C++ way to avoid copies. For example, using a move constructor, a std::vector could just copy its internal pointer to data to the new object, leaving the moved object in an incorrect state, avoiding to copy all data. This would be C++-valid.
+
+## std::forward
+http://stackoverflow.com/questions/28828159/usage-of-stdforward-vs-stdmove
+std::move requires only a function argument , while std::forward requires both a function argument and a template type argument.
 
 
 ## Bitfields
