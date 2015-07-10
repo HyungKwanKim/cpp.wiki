@@ -13,8 +13,8 @@ int main(void)
 ```
 >block quotes
 
-1 list 1
-2 list 2
+1. list 1
+2. list 2
 
 * unordered 1
 * unorderd 2
