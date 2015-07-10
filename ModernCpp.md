@@ -91,7 +91,25 @@ Same size as a raw pointer.
 Copying std::unique_ptr is not allowed, thus is a move-only type.
 
 ## std::shared_ptr
+use std::weak_ptr for std::shared_ptr-like that can dangle.
 
+
+
+## std::move and std::forward
+
+
+
+## Bitfields
+```c++
+struct IPv4Header {
+    std::uint32_t version:4,
+                  IHL:4,
+                  DSCP:6,
+                  ECN:2,
+                  totalLength:16;
+    …
+};
+```
 
 >block quotes
 // Reference qualifiers -> what in Korean?
